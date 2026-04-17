@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الادمن | إدارة التصاميم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --noir: #3d0c2b;
+            --charcoal: #4f1238;
+            --smoke: #661845;
+            --pearl: #F8F0EC;
+            --champagne: #e8d4c0;
+            --gold-leaf: #cdb593;
+            --bronze: #a8896a;
+            --silver: #C0B0B8;
+            --accent-red: #8B1a3a;
+            --accent-green: #3A7A4A;
+            --text-white: #FAFAFA;
+            --text-gray: #c9b0b8;
+            --border-subtle: rgba(205, 181, 147, 0.12);
+            --font-display: 'Noto Kufi Arabic', sans-serif;
+            --font-body: 'IBM Plex Sans Arabic', sans-serif;
+            --font-serif: 'Amiri', serif;
+            --ease-elegant: cubic-bezier(0.33, 1, 0.68, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--noir);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 280px;
+            min-height: 100vh;
+            background: var(--charcoal);
+            border-left: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            right: 0;
+            top: 0;
+            z-index: 100;
+            transition: transform 0.4s var(--ease-elegant);
+        }
+
+        .sidebar-logo {
+            padding: 2rem 1.8rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-logo .logo-main {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--text-white);
+        }
+
+        .sidebar-logo .logo-sub {
+            font-family: var(--font-serif);
+            font-size: 0.7rem;
+            color: var(--gold-leaf);
+            letter-spacing: 0.1em;
+            margin-top: 0.2rem;
+        }
+
+        .sidebar-badge {
+            display: inline-block;
+            background: var(--gold-leaf);
+            color: var(--noir);
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.15rem 0.5rem;
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+            flex: 1;
+        }
+
+        .nav-section-title {
+            font-size: 0.65rem;
+            color: var(--text-gray);
+            letter-spacing: 0.15em;
+            padding: 0 1.8rem;
+            margin-bottom: 0.5rem;
+            margin-top: 1rem;
+            text-transform: uppercase;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.8rem;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.25s var(--ease-elegant);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            color: var(--text-white);
+            background: rgba(201, 169, 97, 0.08);
+        }
+
+        .sidebar-link.active::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--gold-leaf);
+            border-radius: 2px 0 0 2px;
+        }
+
+        .sidebar-link .icon {
+            font-size: 1.1rem;
+            width: 22px;
+            text-align: center;
+        }
+
+        .sidebar-link .badge {
+            margin-right: auto;
+            background: var(--smoke);
+            color: var(--text-gray);
+            font-size: 0.7rem;
+            padding: 0.1rem 0.5rem;
+            border-radius: 10px;
+        }
+
+        .sidebar-link.active .badge {
+            background: var(--gold-leaf);
+            color: var(--noir);
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem 1.8rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-leaf), var(--bronze));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: 1rem;
+            color: var(--noir);
+        }
+
+        .admin-info .name {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .admin-info .role {
+            font-size: 0.7rem;
+            color: var(--gold-leaf);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-right: 280px;
+            flex: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .topbar-title span {
+            color: var(--gold-leaf);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--smoke);
+            border: 1px solid var(--border-subtle);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--gold-leaf);
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text-white);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            width: 200px;
+        }
+
+        .search-box input::placeholder { color: var(--text-gray); }
+
+        .btn-upload {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gold-leaf);
+            color: var(--noir);
+            border: none;
+            padding: 0.6rem 1.4rem;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s var(--ease-elegant);
+        }
+
+        .btn-upload:hover {
+            background: var(--champagne);
+            transform: translateY(-2px);
+        }
+
+        /* ===== PAGE BODY ===== */
+        .page-body {
+            padding: 2.5rem;
+            flex: 1;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* ===== STATS CARDS ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--charcoal);
+            border: 1px solid var(--border-subtle);
+            padding: 1.5rem;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .stat-card:hover { border-color: rgba(201, 169, 97, 0.3); }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold-leaf), transparent);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--gold-leaf);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1.2rem;
+            background: var(--smoke);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-gray);
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.25s;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--gold-leaf);
+            color: var(--noir);
+            border-color: var(--gold-leaf);
+            font-weight: 700;
+        }
+
+        .view-toggles {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .view-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--smoke);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-gray);
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 1rem;
+            transition: all 0.25s;
+        }
+
+        .view-btn.active,
+        .view-btn:hover {
+            background: var(--gold-leaf);
+            color: var(--noir);
+            border-color: var(--gold-leaf);
+        }
+
+        /* ===== DESIGNS GRID ===== */
+        .designs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .designs-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .design-card {
+            background: var(--charcoal);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            overflow: hidden;
+            transition: all 0.4s var(--ease-elegant);
+            position: relative;
+        }
+
+        .design-card:hover {
+            border-color: rgba(201, 169, 97, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .design-card .card-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--smoke);
+        }
+
+        .designs-grid.list-view .design-card .card-image {
+            aspect-ratio: 16/7;
+        }
+
+        .card-image img,
+        .card-image svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-elegant);
+            display: block;
+        }
+
+        .design-card:hover .card-image img,
+        .design-card:hover .card-image svg {
+            transform: scale(1.05);
+        }
+
+        .card-actions-hover {
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 13, 13, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .design-card:hover .card-actions-hover {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s var(--ease-elegant);
+        }
+
+        .action-btn.view  { background: var(--gold-leaf); color: var(--noir); }
+        .action-btn.edit  { background: var(--smoke); color: var(--text-white); border: 1px solid var(--border-subtle); }
+        .action-btn.delete { background: var(--accent-red); color: var(--text-white); }
+
+        .action-btn:hover { transform: scale(1.15); }
+
+        .card-status-badge {
+            position: absolute;
+            top: 0.7rem;
+            right: 0.7rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 2px;
+            letter-spacing: 0.05em;
+        }
+
+        .status-published { background: var(--accent-green); color: #fff; }
+        .status-draft { background: var(--smoke); color: var(--text-gray); border: 1px solid var(--border-subtle); }
+        .status-featured { background: var(--gold-leaf); color: var(--noir); }
+
+        .card-body {
+            padding: 1.2rem;
+        }
+
+        .card-category {
+            font-family: var(--font-serif);
+            font-size: 0.72rem;
+            color: var(--gold-leaf);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--text-white);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        .card-date { display: flex; align-items: center; gap: 0.3rem; }
+
+        .card-footer {
+            padding: 0.8rem 1.2rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 0.65rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 2px;
+            background: var(--smoke);
+            color: var(--text-gray);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .card-more-btn {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0.2rem 0.4rem;
+            transition: color 0.2s;
+        }
+
+        .card-more-btn:hover { color: var(--gold-leaf); }
+
+        /* ===== UPLOAD MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s var(--ease-elegant);
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--charcoal);
+            border: 1px solid rgba(201, 169, 97, 0.2);
+            border-radius: 8px;
+            width: 600px;
+            max-width: 95vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(30px) scale(0.97);
+            transition: transform 0.35s var(--ease-elegant);
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            padding: 1.8rem 2rem;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: var(--smoke);
+            border: none;
+            color: var(--text-gray);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover { background: var(--accent-red); color: #fff; }
+
+        .modal-body { padding: 2rem; }
+
+        .drop-zone {
+            border: 2px dashed rgba(201, 169, 97, 0.3);
+            border-radius: 6px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+        }
+
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: var(--gold-leaf);
+            background: rgba(201, 169, 97, 0.05);
+        }
+
+        .drop-zone .dz-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.7; }
+
+        .drop-zone h3 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .drop-zone p { font-size: 0.82rem; color: var(--text-gray); }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: var(--smoke);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            padding: 0.7rem 1rem;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold-leaf);
+        }
+
+        .form-group select option { background: var(--charcoal); }
+
+        .modal-footer {
+            padding: 1.2rem 2rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .btn-cancel {
+            padding: 0.6rem 1.4rem;
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-gray);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover { border-color: var(--text-gray); color: var(--text-white); }
+
+        .btn-save {
+            padding: 0.6rem 1.6rem;
+            background: var(--gold-leaf);
+            border: none;
+            color: var(--noir);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s var(--ease-elegant);
+        }
+
+        .btn-save:hover { background: var(--champagne); transform: translateY(-2px); }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .lightbox.open { opacity: 1; visibility: visible; }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-inner img,
+        .lightbox-inner svg {
+            max-width: 90vw;
+            max-height: 80vh;
+            border: 1px solid rgba(201,169,97,0.2);
+            border-radius: 4px;
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -2.5rem;
+            left: 0;
+            background: none;
+            border: none;
+            color: var(--text-white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .lightbox-close:hover { color: var(--gold-leaf); }
+
+        .lightbox-caption {
+            text-align: center;
+            margin-top: 1.2rem;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .lightbox-caption span { color: var(--gold-leaf); font-size: 0.8rem; font-weight: 400; font-family: var(--font-serif); }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .toast {
+            background: var(--charcoal);
+            border: 1px solid var(--border-subtle);
+            border-right: 3px solid var(--gold-leaf);
+            padding: 0.8rem 1.2rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            animation: slideInToast 0.3s var(--ease-elegant);
+            min-width: 220px;
+        }
+
+        .toast.success { border-right-color: var(--accent-green); }
+        .toast.error { border-right-color: var(--accent-red); }
+
+        @keyframes slideInToast {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 6rem 2rem;
+            display: none;
+        }
+
+        .empty-state.show { display: block; }
+
+        .empty-icon { font-size: 4rem; margin-bottom: 1.5rem; opacity: 0.4; }
+
+        .empty-state h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 2rem; }
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .order-card {
+            background: var(--charcoal);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 1.35rem;
+            transition: all 0.3s var(--ease-elegant);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-card::before {
+            content: '';
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 3px;
+            background: transparent;
+            transition: background 0.3s var(--ease-elegant);
+        }
+
+        .order-card:hover {
+            border-color: rgba(201, 169, 97, 0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        }
+
+        .order-card-new::before {
+            background: var(--gold-leaf);
+        }
+
+        .order-card-reviewed::before {
+            background: var(--accent-green);
+        }
+
+        .order-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-card-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .order-card-subtitle {
+            color: var(--text-gray);
+            font-size: 0.82rem;
+        }
+
+        .order-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .order-status.new {
+            background: rgba(201, 169, 97, 0.12);
+            color: var(--gold-leaf);
+            border: 1px solid rgba(201, 169, 97, 0.2);
+        }
+
+        .order-status.reviewed {
+            background: rgba(58, 122, 74, 0.14);
+            color: #b9e7c3;
+            border: 1px solid rgba(58, 122, 74, 0.28);
+        }
+
+        .order-meta {
+            display: grid;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            color: var(--text-gray);
+            font-size: 0.84rem;
+        }
+
+        .order-meta-item strong,
+        .order-meta-item a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .order-meta-item a:hover {
+            color: var(--gold-leaf);
+        }
+
+        .order-message {
+            background: rgba(0, 0, 0, 0.14);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 0.95rem 1rem;
+            color: var(--text-white);
+            line-height: 1.8;
+            white-space: pre-line;
+            min-height: 110px;
+            margin-bottom: 1rem;
+        }
+
+        .order-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .order-btn {
+            padding: 0.58rem 0.9rem;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-subtle);
+            text-decoration: none;
+            transition: all 0.25s var(--ease-elegant);
+        }
+
+        .order-btn.primary {
+            background: var(--gold-leaf);
+            border-color: var(--gold-leaf);
+            color: var(--noir);
+        }
+
+        .order-btn.primary:hover {
+            background: var(--champagne);
+            border-color: var(--champagne);
+            transform: translateY(-2px);
+        }
+
+        .order-btn.secondary {
+            background: transparent;
+            color: var(--text-white);
+        }
+
+        .order-btn.secondary:hover {
+            border-color: var(--gold-leaf);
+            color: var(--gold-leaf);
+        }
+
+        .order-btn.danger {
+            background: transparent;
+            color: #ffb4c3;
+            border-color: rgba(139, 26, 58, 0.45);
+        }
+
+        .order-btn.danger:hover {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+            color: #fff;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--charcoal); }
+        ::-webkit-scrollbar-thumb { background: var(--smoke); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--bronze); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-right: 0; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .menu-btn { display: flex !important; }
+            .topbar-title { font-size: 1.1rem; }
+        }
+
+        @media (max-width: 768px) {
+            .designs-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+            .orders-grid { grid-template-columns: 1fr; }
+            .search-box input { width: 140px; }
+        }
+
+        @media (max-width: 640px) {
+            .stats-row { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .page-body { padding: 1rem; }
+            .topbar { padding: 0.9rem 1rem; gap: 0.5rem; }
+            .topbar-actions { gap: 0.5rem; }
+            .search-box { display: none; }
+            .filter-bar { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .filter-tabs { gap: 0.4rem; }
+            .filter-tab { padding: 0.4rem 0.8rem; font-size: 0.78rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .designs-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.8rem; }
+            .orders-grid { grid-template-columns: 1fr; }
+            .card-body { padding: 0.9rem; }
+            .card-title { font-size: 0.9rem; }
+            .card-footer { padding: 0.6rem 0.9rem; }
+            .stat-value { font-size: 1.8rem; }
+            .stat-card { padding: 1.1rem; }
+            .modal { width: 96vw; }
+            .modal-body { padding: 1.2rem; }
+            .modal-header { padding: 1.2rem; }
+            .btn-upload span { display: none; }
+            .btn-upload::after { content: '＋'; }
+            .order-card-head { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 400px) {
+            .stats-row { grid-template-columns: 1fr 1fr; }
+            .designs-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Touch: show card actions without hover */
+        @media (hover: none) {
+            .card-actions-hover {
+                opacity: 0;
+                transition: opacity 0.2s;
+            }
+            .design-card:active .card-actions-hover,
+            .design-card.touched .card-actions-hover {
+                opacity: 1;
+            }
+        }
+
+        .menu-btn {
+            display: none;
+            background: var(--smoke);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-white);
+            width: 36px;
+            height: 36px;
+            border-radius: 4px;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* ===== SIDEBAR OVERLAY ===== */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 99;
+        }
+
+        .sidebar-overlay.show { display: block; }
+
+        /* image preview in upload modal */
+        .image-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .preview-item {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-remove {
+            position: absolute;
+            top: 0.3rem;
+            left: 0.3rem;
+            background: var(--accent-red);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .preview-item:hover .preview-remove { opacity: 1; }
+    </style>
+</head>
+<body>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-main">استوديو الإبداع</div>
+        <div class="logo-sub">Creative Studio</div>
+        <div class="sidebar-badge">ADMIN PANEL</div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-section-title">الرئيسية</div>
+        <a class="sidebar-link" onclick="showPage('dashboard')">
+            <span class="icon">📊</span> لوحة التحكم
+        </a>
+
+        <div class="nav-section-title">التصاميم</div>
+        <a class="sidebar-link active" id="link-designs" onclick="showPage('designs')">
+            <span class="icon">🎨</span> كل التصاميم
+            <span class="badge" id="count-badge">0</span>
+        </a>
+        <a class="sidebar-link" id="link-orders" onclick="showPage('orders')">
+            <span class="icon">🧾</span> الطلبات
+            <span class="badge" id="orders-count-badge">0</span>
+        </a>
+        <a class="sidebar-link" onclick="showPage('designs', 'branding')">
+            <span class="icon">✦</span> هويات بصرية
+        </a>
+        <a class="sidebar-link" onclick="showPage('designs', 'social')">
+            <span class="icon">📱</span> سوشيال ميديا
+        </a>
+        <a class="sidebar-link" onclick="showPage('designs', 'advertising')">
+            <span class="icon">📣</span> إعلانات
+        </a>
+        <a class="sidebar-link" onclick="showPage('designs', 'creative')">
+            <span class="icon">💡</span> أعمال إبداعية
+        </a>
+
+        <div class="nav-section-title">النظام</div>
+        <a class="sidebar-link" href="portfolio-premium.html" target="_blank">
+            <span class="icon">🔗</span> عرض الموقع
+        </a>
+        <a class="sidebar-link">
+            <span class="icon">⚙️</span> الإعدادات
+        </a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="admin-profile">
+            <div class="admin-avatar">ح</div>
+            <div class="admin-info">
+                <div class="name">حنان</div>
+                <div class="role">مصممة | مشرفة</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:1rem;">
+            <button class="menu-btn" id="menuBtn" onclick="toggleSidebar()">☰</button>
+            <div class="topbar-title" id="topbarTitle">إدارة <span>التصاميم</span></div>
+        </div>
+        <div class="topbar-actions">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" placeholder="ابحث عن تصميم..." id="searchInput" oninput="handleSearch()">
+            </div>
+            <button class="btn-upload" id="uploadBtn" onclick="openModal()">
+                <span>＋</span> رفع تصميم
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Body -->
+    <div class="page-body">
+        <section class="page-section active" id="designsPage">
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon">🖼️</div>
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">إجمالي التصاميم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="stat-published">0</div>
+                    <div class="stat-label">منشورة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value" id="stat-featured">0</div>
+                    <div class="stat-label">مميزة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📁</div>
+                    <div class="stat-value" id="stat-draft">0</div>
+                    <div class="stat-label">مسودة</div>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="filter-tab active" data-cat="all" onclick="setFilter('all', this)">الكل</button>
+                    <button class="filter-tab" data-cat="branding" onclick="setFilter('branding', this)">هويات بصرية</button>
+                    <button class="filter-tab" data-cat="social" onclick="setFilter('social', this)">سوشيال ميديا</button>
+                    <button class="filter-tab" data-cat="advertising" onclick="setFilter('advertising', this)">إعلانات</button>
+                    <button class="filter-tab" data-cat="creative" onclick="setFilter('creative', this)">إبداعية</button>
+                </div>
+                <div class="view-toggles">
+                    <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="عرض شبكي">⊞</button>
+                    <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="عرض قائمة">☰</button>
+                </div>
+            </div>
+
+            <!-- Designs Grid -->
+            <div class="designs-grid" id="designsGrid"></div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🎨</div>
+                <h3>لا توجد تصاميم بعد</h3>
+                <p>ابدأ برفع أول تصميم لمعرض أعمالك</p>
+                <button class="btn-upload" onclick="openModal()">＋ رفع تصميم جديد</button>
+            </div>
+        </section>
+
+        <section class="page-section" id="ordersPage">
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon">🧾</div>
+                    <div class="stat-value" id="stat-orders-total">0</div>
+                    <div class="stat-label">إجمالي الطلبات</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🆕</div>
+                    <div class="stat-value" id="stat-orders-new">0</div>
+                    <div class="stat-label">طلبات جديدة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📬</div>
+                    <div class="stat-value" id="stat-orders-reviewed">0</div>
+                    <div class="stat-label">تمت مراجعتها</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value" id="stat-orders-today">0</div>
+                    <div class="stat-label">طلبات اليوم</div>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-tabs" id="ordersFilterTabs">
+                    <button class="filter-tab active" data-order-filter="all" onclick="setOrderFilter('all', this)">كل الطلبات</button>
+                    <button class="filter-tab" data-order-filter="new" onclick="setOrderFilter('new', this)">الجديدة</button>
+                    <button class="filter-tab" data-order-filter="reviewed" onclick="setOrderFilter('reviewed', this)">تمت مراجعتها</button>
+                </div>
+            </div>
+
+            <div class="orders-grid" id="ordersGrid"></div>
+
+            <div class="empty-state" id="ordersEmpty">
+                <div class="empty-icon">🧾</div>
+                <h3>لا توجد طلبات حتى الآن</h3>
+                <p>عند إرسال أي رسالة من نموذج التواصل ستظهر هنا مباشرة.</p>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title" id="modalTitle">رفع تصميم جديد</div>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone"
+                 ondragover="event.preventDefault(); this.classList.add('dragover')"
+                 ondragleave="this.classList.remove('dragover')"
+                 ondrop="handleDrop(event)"
+                 onclick="document.getElementById('fileInput').click()">
+                <div class="dz-icon">📁</div>
+                <h3>اسحب الصور هنا أو اضغط للاختيار</h3>
+                <p>يدعم: JPG, PNG, GIF, WebP, SVG — حجم أقصى 10 ميغابايت</p>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)">
+
+            <!-- Image Previews -->
+            <div class="image-preview-grid" id="previewGrid"></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>عنوان التصميم *</label>
+                    <input type="text" id="designTitle" placeholder="مثال: شعار متجر أزياء">
+                </div>
+                <div class="form-group">
+                    <label>التصنيف *</label>
+                    <select id="designCategory">
+                        <option value="">اختر التصنيف</option>
+                        <option value="branding">هوية بصرية</option>
+                        <option value="social">سوشيال ميديا</option>
+                        <option value="advertising">إعلانات</option>
+                        <option value="creative">إبداعية</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>الحالة</label>
+                    <select id="designStatus">
+                        <option value="published">منشور</option>
+                        <option value="featured">مميز ⭐</option>
+                        <option value="draft">مسودة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>الوسوم (افصل بفاصلة)</label>
+                    <input type="text" id="designTags" placeholder="مثال: شعار، أزياء، ذهبي">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>وصف قصير</label>
+                <textarea id="designDesc" rows="3" placeholder="وصف مختصر للتصميم..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+            <button class="btn-save" onclick="saveDesign()">💾 حفظ التصميم</button>
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightboxImg" src="" alt="" style="display:none">
+        <div id="lightboxSvg" style="display:none"></div>
+        <div class="lightbox-caption">
+            <div id="lightboxTitle"></div>
+            <span id="lightboxCat"></span>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+    // ===== DATA =====
+    let designs = JSON.parse(localStorage.getItem('admin_designs') || '[]');
+    let orders = [];
+    let currentFilter = 'all';
+    let currentView = 'grid';
+    let currentPage = 'designs';
+    let currentOrderFilter = 'all';
+    let editingId = null;
+    let pendingFiles = [];
+
+    const categoryLabels = {
+        branding: 'هوية بصرية',
+        social: 'سوشيال ميديا',
+        advertising: 'إعلانات',
+        creative: 'إبداعية'
+    };
+
+    const statusLabels = {
+        published: 'منشور',
+        featured: 'مميز',
+        draft: 'مسودة'
+    };
+
+    const orderStatusLabels = {
+        new: 'جديد',
+        reviewed: 'تمت المراجعة'
+    };
+
+    const orderServiceLabels = {
+        branding: 'هوية بصرية',
+        social: 'سوشيال ميديا',
+        advertising: 'إعلانات وبوسترات',
+        creative: 'تصاميم إبداعية',
+        other: 'أخرى'
+    };
+
+    // ===== SAMPLE DATA (first load) =====
+    if (designs.length === 0) {
+        const sampleDesigns = [
+            {
+                id: 1, title: 'شعار متجر إلكتروني', category: 'branding', status: 'featured',
+                tags: ['شعار', 'متجر', 'ذهبي'], date: '2026-04-10', desc: 'هوية بصرية كاملة لمتجر أزياء فاخر',
+                imageType: 'svg',
+                svgContent: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+                    <rect width="400" height="300" fill="#4f1238"/>
+                    <circle cx="200" cy="130" r="70" fill="none" stroke="#cdb593" stroke-width="4"/>
+                    <text x="200" y="145" font-family="Noto Kufi Arabic" font-size="42" font-weight="900" fill="#cdb593" text-anchor="middle">شعار</text>
+                    <text x="200" y="230" font-family="IBM Plex Sans Arabic" font-size="18" fill="#ADADAD" text-anchor="middle">Brand Identity</text>
+                    <rect x="80" y="260" width="240" height="2" fill="#cdb593" opacity="0.4"/>
+                </svg>`
+            },
+            {
+                id: 2, title: 'بوست انستقرام', category: 'social', status: 'published',
+                tags: ['انستقرام', 'بوست'], date: '2026-04-08', desc: 'تصميم بوست ترويجي للسوشيال ميديا',
+                imageType: 'svg',
+                svgContent: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+                    <rect width="400" height="300" fill="#3d0c2b"/>
+                    <rect x="40" y="40" width="320" height="220" rx="12" fill="none" stroke="#cdb593" stroke-width="2" opacity="0.6"/>
+                    <circle cx="200" cy="150" r="60" fill="#cdb593" opacity="0.15"/>
+                    <text x="200" y="160" font-family="Noto Kufi Arabic" font-size="36" font-weight="900" fill="#FAFAFA" text-anchor="middle">سوشيال</text>
+                    <text x="200" y="270" font-family="Amiri" font-size="14" fill="#cdb593" text-anchor="middle">Social Media Design</text>
+                </svg>`
+            },
+            {
+                id: 3, title: 'بوستر إعلاني', category: 'advertising', status: 'published',
+                tags: ['إعلان', 'بوستر'], date: '2026-04-05', desc: 'بوستر إعلاني لحملة تسويقية',
+                imageType: 'svg',
+                svgContent: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+                    <rect width="400" height="300" fill="#661845"/>
+                    <path d="M0 150 L400 150" stroke="#cdb593" stroke-width="4"/>
+                    <circle cx="200" cy="110" r="60" fill="#cdb593" opacity="0.4"/>
+                    <text x="200" y="200" font-family="Noto Kufi Arabic" font-size="42" font-weight="900" fill="#FAFAFA" text-anchor="middle">إعلان</text>
+                    <text x="200" y="270" font-family="Amiri" font-size="16" fill="#cdb593" text-anchor="middle">Advertisement Poster</text>
+                </svg>`
+            },
+            {
+                id: 4, title: 'تصميم مفاهيمي', category: 'creative', status: 'draft',
+                tags: ['إبداع', 'مفاهيمي'], date: '2026-04-03', desc: 'تصميم فني إبداعي',
+                imageType: 'svg',
+                svgContent: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+                    <rect width="400" height="300" fill="#4f1238"/>
+                    <rect x="100" y="75" width="200" height="150" fill="none" stroke="#cdb593" stroke-width="3"/>
+                    <circle cx="200" cy="150" r="65" fill="#cdb593" opacity="0.15"/>
+                    <text x="200" y="160" font-family="Noto Kufi Arabic" font-size="36" font-weight="900" fill="#cdb593" text-anchor="middle">إبداع</text>
+                    <text x="200" y="270" font-family="Amiri" font-size="14" fill="#ADADAD" text-anchor="middle">Creative Design</text>
+                </svg>`
+            },
+            {
+                id: 5, title: 'قصة انستقرام', category: 'social', status: 'featured',
+                tags: ['قصة', 'انستقرام'], date: '2026-03-28', desc: 'تصميم قصة لحساب انستقرام',
+                imageType: 'svg',
+                svgContent: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+                    <rect width="400" height="300" fill="#3d0c2b"/>
+                    <circle cx="200" cy="150" r="100" fill="none" stroke="#cdb593" stroke-width="3" opacity="0.5"/>
+                    <circle cx="200" cy="150" r="70" fill="none" stroke="#cdb593" stroke-width="1" opacity="0.3"/>
+                    <text x="200" y="160" font-family="Noto Kufi Arabic" font-size="40" font-weight="900" fill="#FAFAFA" text-anchor="middle">قصة</text>
+                    <text x="200" y="270" font-family="Amiri" font-size="14" fill="#cdb593" text-anchor="middle">Instagram Story</text>
+                </svg>`
+            },
+            {
+                id: 6, title: 'تصميم شعار', category: 'branding', status: 'published',
+                tags: ['شعار', 'هوية'], date: '2026-03-22', desc: 'شعار لعلامة تجارية فاخرة',
+                imageType: 'svg',
+                svgContent: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+                    <rect width="400" height="300" fill="#F8F8F8"/>
+                    <circle cx="200" cy="140" r="90" fill="none" stroke="#cdb593" stroke-width="6"/>
+                    <circle cx="200" cy="140" r="75" fill="none" stroke="#0D0D0D" stroke-width="1" opacity="0.2"/>
+                    <text x="200" y="158" font-family="Noto Kufi Arabic" font-size="50" font-weight="900" fill="#3d0c2b" text-anchor="middle">شعار</text>
+                    <text x="200" y="270" font-family="Amiri" font-size="16" fill="#8B7355" text-anchor="middle">Logo Design</text>
+                </svg>`
+            }
+        ];
+        designs = sampleDesigns;
+        saveData();
+    }
+
+    // ===== INIT =====
+    renderDesigns();
+    updateStats();
+    showPage('designs');
+    refreshOrders({ silent: true });
+
+    // ===== RENDER =====
+    function renderDesigns() {
+        const grid = document.getElementById('designsGrid');
+        const empty = document.getElementById('emptyState');
+        const search = document.getElementById('searchInput').value.toLowerCase();
+
+        let filtered = designs.filter(d => {
+            const matchCat = currentFilter === 'all' || d.category === currentFilter;
+            const title = String(d.title || '').toLowerCase();
+            const tags = (d.tags || []).join(',').toLowerCase();
+            const matchSearch = !search || title.includes(search) || tags.includes(search);
+            return matchCat && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = '';
+            empty.classList.add('show');
+        } else {
+            empty.classList.remove('show');
+            grid.innerHTML = filtered.map(d => buildCard(d)).join('');
+        }
+
+        document.getElementById('count-badge').textContent = designs.length;
+    }
+
+    function renderOrders() {
+        const grid = document.getElementById('ordersGrid');
+        const empty = document.getElementById('ordersEmpty');
+        const search = document.getElementById('searchInput').value.toLowerCase();
+
+        const filtered = orders.filter(order => {
+            const normalizedStatus = order.status === 'reviewed' ? 'reviewed' : 'new';
+            const matchFilter = currentOrderFilter === 'all' || normalizedStatus === currentOrderFilter;
+            const haystack = [
+                order.name,
+                order.email,
+                order.message,
+                orderServiceLabels[order.service] || order.service
+            ].join(' ').toLowerCase();
+
+            return matchFilter && (!search || haystack.includes(search));
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = '';
+            empty.classList.add('show');
+        } else {
+            empty.classList.remove('show');
+            grid.innerHTML = filtered.map(buildOrderCard).join('');
+        }
+
+        document.getElementById('orders-count-badge').textContent = orders.length;
+    }
+
+    async function fetchOrdersFromApi() {
+        const response = await fetch('/api/orders', {
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error('ORDERS_FETCH_FAILED');
+        }
+
+        return response.json();
+    }
+
+    async function refreshOrders(options = {}) {
+        const { silent = false } = options;
+
+        try {
+            const incomingOrders = await fetchOrdersFromApi();
+            orders = Array.isArray(incomingOrders) ? incomingOrders : [];
+            renderOrders();
+            updateOrderStats();
+        } catch (error) {
+            if (!silent) {
+                showToast('تعذر تحميل الطلبات من السيرفر', 'error');
+            }
+        }
+    }
+
+    function buildOrderCard(order) {
+        const status = order.status === 'reviewed' ? 'reviewed' : 'new';
+        const serviceLabel = orderServiceLabels[order.service] || order.service || 'غير محدد';
+        const statusLabel = orderStatusLabels[status];
+        const mailSubject = encodeURIComponent(`رد على طلبك - ${order.name || 'عميل جديد'}`);
+        const mailBody = encodeURIComponent(`مرحبًا ${order.name || ''}\n\nشكرًا لتواصلك معنا بخصوص خدمة ${serviceLabel}.\n`);
+
+        return `
+        <div class="order-card order-card-${status}" data-id="${order.id}">
+            <div class="order-card-head">
+                <div>
+                    <div class="order-card-title">${escapeHtml(order.name || 'بدون اسم')}</div>
+                    <div class="order-card-subtitle">${formatOrderDate(order.createdAt)}</div>
+                </div>
+                <div class="order-status ${status}">${statusLabel}</div>
+            </div>
+
+            <div class="order-meta">
+                <div class="order-meta-item">📧 <strong><a href="mailto:${escapeHtml(order.email || '')}?subject=${mailSubject}&body=${mailBody}">${escapeHtml(order.email || 'بدون بريد')}</a></strong></div>
+                <div class="order-meta-item">🛠️ <strong>${escapeHtml(serviceLabel)}</strong></div>
+            </div>
+
+            <div class="order-message">${escapeHtml(order.message || 'لا توجد تفاصيل')}</div>
+
+            <div class="order-actions">
+                <button class="order-btn primary" onclick="toggleOrderStatus(${order.id})">${status === 'new' ? 'تمت المراجعة' : 'إرجاع كجديد'}</button>
+                <a class="order-btn secondary" href="mailto:${escapeHtml(order.email || '')}?subject=${mailSubject}&body=${mailBody}">رد بالبريد</a>
+                <button class="order-btn danger" onclick="deleteOrder(${order.id})">حذف</button>
+            </div>
+        </div>`;
+    }
+
+    function buildCard(d) {
+        const statusClass = 'status-' + d.status;
+        const isPublic = d.status === 'published' || d.status === 'featured';
+
+        // Build image element
+        let imgHtml;
+        if (d.imageType === 'url' && d.imageUrl) {
+            imgHtml = `<img src="${escapeHtml(d.imageUrl)}" alt="${escapeHtml(d.title)}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
+        } else if (d.svgContent) {
+            imgHtml = d.svgContent;
+        } else {
+            imgHtml = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:0.3;">🖼️</div>`;
+        }
+
+        const tagsHtml = (d.tags || []).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+        const publishIcon = isPublic ? '🌐' : '🔒';
+        const publishTitle = isPublic ? 'إخفاء من الموقع' : 'نشر في الموقع';
+
+        return `
+        <div class="design-card" data-id="${d.id}">
+            <div class="card-image">
+                ${imgHtml}
+                <div class="card-status-badge ${statusClass}">${statusLabels[d.status]}</div>
+                <div class="card-actions-hover">
+                    <button class="action-btn view"   onclick="openLightbox(${d.id})"  title="عرض كامل">👁</button>
+                    <button class="action-btn edit"   onclick="editDesign(${d.id})"   title="تعديل">✏️</button>
+                    <button class="action-btn delete" onclick="deleteDesign(${d.id})" title="حذف">🗑</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-category">${categoryLabels[d.category] || d.category}</div>
+                <div class="card-title">${escapeHtml(d.title)}</div>
+                <div class="card-meta">
+                    <span class="card-date">📅 ${d.date}</span>
+                    <span style="font-size:0.72rem;color:${isPublic ? 'var(--accent-green)' : 'var(--text-gray)'}">
+                        ${isPublic ? '● منشور' : '● مخفي'}
+                    </span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="card-tags">${tagsHtml}</div>
+                <button class="card-more-btn" onclick="quickTogglePublish(${d.id})" title="${publishTitle}" style="font-size:1rem;">${publishIcon}</button>
+            </div>
+        </div>`;
+    }
+
+    function updateStats() {
+        document.getElementById('stat-total').textContent = designs.length;
+        document.getElementById('stat-published').textContent = designs.filter(d => d.status === 'published').length;
+        document.getElementById('stat-featured').textContent = designs.filter(d => d.status === 'featured').length;
+        document.getElementById('stat-draft').textContent = designs.filter(d => d.status === 'draft').length;
+    }
+
+    function updateOrderStats() {
+        const today = new Date().toDateString();
+        document.getElementById('stat-orders-total').textContent = orders.length;
+        document.getElementById('stat-orders-new').textContent = orders.filter(o => (o.status || 'new') !== 'reviewed').length;
+        document.getElementById('stat-orders-reviewed').textContent = orders.filter(o => o.status === 'reviewed').length;
+        document.getElementById('stat-orders-today').textContent = orders.filter(o => {
+            const date = new Date(o.createdAt || Date.now());
+            return !Number.isNaN(date.getTime()) && date.toDateString() === today;
+        }).length;
+        document.getElementById('orders-count-badge').textContent = orders.length;
+    }
+
+    // ===== FILTER & VIEW =====
+    function setFilter(cat, btn) {
+        currentFilter = cat;
+        document.querySelectorAll('#filterTabs .filter-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderDesigns();
+    }
+
+    function setOrderFilter(filter, btn) {
+        currentOrderFilter = filter;
+        document.querySelectorAll('#ordersFilterTabs .filter-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderOrders();
+    }
+
+    function setView(view) {
+        currentView = view;
+        const grid = document.getElementById('designsGrid');
+        grid.classList.toggle('list-view', view === 'list');
+        document.getElementById('gridViewBtn').classList.toggle('active', view === 'grid');
+        document.getElementById('listViewBtn').classList.toggle('active', view === 'list');
+    }
+
+    function handleSearch() {
+        if (currentPage === 'orders') {
+            renderOrders();
+        } else {
+            renderDesigns();
+        }
+    }
+
+    // ===== MODAL =====
+    function openModal(id = null) {
+        editingId = id;
+        pendingFiles = [];
+        document.getElementById('previewGrid').innerHTML = '';
+        document.getElementById('designTitle').value = '';
+        document.getElementById('designCategory').value = '';
+        document.getElementById('designStatus').value = 'published';
+        document.getElementById('designTags').value = '';
+        document.getElementById('designDesc').value = '';
+
+        if (id) {
+            const d = designs.find(x => x.id === id);
+            if (d) {
+                document.getElementById('modalTitle').textContent = 'تعديل التصميم';
+                document.getElementById('designTitle').value = d.title;
+                document.getElementById('designCategory').value = d.category;
+                document.getElementById('designStatus').value = d.status;
+                document.getElementById('designTags').value = (d.tags || []).join('، ');
+                document.getElementById('designDesc').value = d.desc || '';
+            }
+        } else {
+            document.getElementById('modalTitle').textContent = 'رفع تصميم جديد';
+        }
+
+        document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal() {
+        document.getElementById('modalOverlay').classList.remove('open');
+        editingId = null;
+        pendingFiles = [];
+    }
+
+    // ===== FILE HANDLING =====
+    function handleDrop(e) {
+        e.preventDefault();
+        document.getElementById('dropZone').classList.remove('dragover');
+        handleFiles(e.dataTransfer.files);
+    }
+
+    function handleFiles(files) {
+        Array.from(files).forEach(file => {
+            if (!file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                pendingFiles.push({ name: file.name, dataUrl: ev.target.result });
+                renderPreviews();
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function renderPreviews() {
+        const grid = document.getElementById('previewGrid');
+        grid.innerHTML = pendingFiles.map((f, i) => `
+            <div class="preview-item">
+                <img src="${f.dataUrl}" alt="${escapeHtml(f.name)}">
+                <button class="preview-remove" onclick="removePreview(${i})">✕</button>
+            </div>`).join('');
+    }
+
+    function removePreview(i) {
+        pendingFiles.splice(i, 1);
+        renderPreviews();
+    }
+
+    // ===== SAVE =====
+    function saveDesign() {
+        const title    = document.getElementById('designTitle').value.trim();
+        const category = document.getElementById('designCategory').value;
+        const status   = document.getElementById('designStatus').value;
+        const tagsRaw  = document.getElementById('designTags').value;
+        const desc     = document.getElementById('designDesc').value.trim();
+
+        if (!title)    { showToast('أدخل عنوان التصميم', 'error'); return; }
+        if (!category) { showToast('اختر تصنيف التصميم', 'error'); return; }
+
+        const tags  = tagsRaw ? tagsRaw.split(/[،,]/).map(t => t.trim()).filter(Boolean) : [];
+        const today = new Date().toISOString().split('T')[0];
+
+        if (editingId) {
+            const idx = designs.findIndex(d => d.id === editingId);
+            if (idx !== -1) {
+                designs[idx] = { ...designs[idx], title, category, status, tags, desc };
+                if (pendingFiles.length > 0) {
+                    designs[idx].imageType = 'url';
+                    designs[idx].imageUrl  = pendingFiles[0].dataUrl;
+                    designs[idx].svgContent = '';
+                }
+            }
+            showToast('تم تحديث التصميم ✓', 'success');
+        } else {
+            if (pendingFiles.length === 0) {
+                showToast('الرجاء اختيار صورة على الأقل', 'error');
+                return;
+            }
+            pendingFiles.forEach((file, idx) => {
+                const design = {
+                    id: Date.now() + idx,
+                    title: pendingFiles.length > 1 ? `${title} ${idx + 1}` : title,
+                    category, status, tags, desc, date: today,
+                    imageType: 'url',
+                    imageUrl: file.dataUrl,
+                    svgContent: ''
+                };
+                designs.unshift(design);
+            });
+            showToast(`✓ تم رفع ${pendingFiles.length} تصميم${status === 'published' || status === 'featured' ? ' ونشره في الموقع' : ''}`, 'success');
+        }
+
+        saveData();
+        renderDesigns();
+        updateStats();
+        closeModal();
+    }
+
+    function buildDefaultSvg(title, cat) {
+        const col = '#cdb593';
+        const bg  = { branding: '#4f1238', social: '#3d0c2b', advertising: '#661845', creative: '#4f1238' }[cat] || '#4f1238';
+        const shortTitle = title.substring(0, 6);
+        return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+            <rect width="400" height="300" fill="${bg}"/>
+            <circle cx="200" cy="130" r="70" fill="none" stroke="${col}" stroke-width="3" opacity="0.6"/>
+            <text x="200" y="148" font-family="Noto Kufi Arabic" font-size="36" font-weight="900" fill="${col}" text-anchor="middle">${shortTitle}</text>
+            <text x="200" y="240" font-family="IBM Plex Sans Arabic" font-size="14" fill="#c9b0b8" text-anchor="middle">${categoryLabels[cat] || cat}</text>
+        </svg>`;
+    }
+
+    // ===== DELETE =====
+    function deleteDesign(id) {
+        if (!confirm('هل أنت متأكد من حذف هذا التصميم؟')) return;
+        designs = designs.filter(d => d.id !== id);
+        saveData();
+        renderDesigns();
+        updateStats();
+        showToast('تم حذف التصميم', 'error');
+    }
+
+    // ===== EDIT =====
+    function editDesign(id) { openModal(id); }
+
+    // ===== QUICK PUBLISH TOGGLE =====
+    function quickTogglePublish(id) {
+        const d = designs.find(x => x.id === id);
+        if (!d) return;
+        const isPublic = d.status === 'published' || d.status === 'featured';
+        d.status = isPublic ? 'draft' : 'published';
+        saveData();
+        renderDesigns();
+        updateStats();
+        if (d.status === 'published') {
+            showToast('✅ تم النشر في الموقع الرئيسي', 'success');
+        } else {
+            showToast('🔒 تم الإخفاء من الموقع', 'default');
+        }
+    }
+
+    // ===== TOGGLE STATUS (cycle) =====
+    function toggleStatus(id) {
+        const d = designs.find(x => x.id === id);
+        if (!d) return;
+        const statuses = ['published', 'featured', 'draft'];
+        const next = statuses[(statuses.indexOf(d.status) + 1) % statuses.length];
+        d.status = next;
+        saveData();
+        renderDesigns();
+        updateStats();
+        showToast(`الحالة: ${statusLabels[next]}`, 'success');
+    }
+
+    async function toggleOrderStatus(id) {
+        const order = orders.find(x => String(x.id) === String(id));
+        if (!order) return;
+        const nextStatus = order.status === 'reviewed' ? 'new' : 'reviewed';
+
+        try {
+            const response = await fetch(`/api/orders/${encodeURIComponent(order.id)}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: nextStatus })
+            });
+
+            if (!response.ok) {
+                throw new Error('ORDER_UPDATE_FAILED');
+            }
+
+            await refreshOrders({ silent: true });
+            showToast(nextStatus === 'reviewed' ? 'تمت مراجعة الطلب' : 'أُعيد الطلب إلى جديد', 'success');
+        } catch (error) {
+            showToast('تعذر تحديث حالة الطلب', 'error');
+        }
+    }
+
+    async function deleteOrder(id) {
+        if (!confirm('هل أنت متأكد من حذف هذا الطلب؟')) return;
+
+        try {
+            const response = await fetch(`/api/orders/${encodeURIComponent(id)}`, {
+                method: 'DELETE'
+            });
+
+            if (!response.ok && response.status !== 204) {
+                throw new Error('ORDER_DELETE_FAILED');
+            }
+
+            await refreshOrders({ silent: true });
+            showToast('تم حذف الطلب', 'error');
+        } catch (error) {
+            showToast('تعذر حذف الطلب', 'error');
+        }
+    }
+
+    // ===== LIGHTBOX =====
+    function openLightbox(id) {
+        const d = designs.find(x => x.id === id);
+        if (!d) return;
+        const lb = document.getElementById('lightbox');
+        const img = document.getElementById('lightboxImg');
+        const svgDiv = document.getElementById('lightboxSvg');
+
+        if (d.imageType === 'url') {
+            img.src = d.imageUrl;
+            img.style.display = 'block';
+            svgDiv.style.display = 'none';
+        } else {
+            svgDiv.innerHTML = d.svgContent;
+            svgDiv.style.display = 'block';
+            img.style.display = 'none';
+        }
+
+        document.getElementById('lightboxTitle').textContent = d.title;
+        document.getElementById('lightboxCat').textContent = categoryLabels[d.category] || d.category;
+        lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // ===== SIDEBAR =====
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+        document.getElementById('sidebarOverlay').classList.toggle('show');
+    }
+
+    // ===== TOAST =====
+    function showToast(msg, type = 'default') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span> ${msg}`;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3500);
+    }
+
+    // ===== HELPERS =====
+    function saveData() { localStorage.setItem('admin_designs', JSON.stringify(designs)); }
+
+    function escapeHtml(str) {
+        return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function formatOrderDate(value) {
+        const date = new Date(value || Date.now());
+        if (Number.isNaN(date.getTime())) return 'تاريخ غير متوفر';
+        return date.toLocaleString('ar-OM', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit'
+        });
+    }
+
+    function showPage(page, filter) {
+        currentPage = page === 'orders' ? 'orders' : 'designs';
+
+        document.getElementById('designsPage').classList.toggle('active', currentPage === 'designs');
+        document.getElementById('ordersPage').classList.toggle('active', currentPage === 'orders');
+
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+
+        const topbarTitle = document.getElementById('topbarTitle');
+        const searchInput = document.getElementById('searchInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+
+        searchInput.value = '';
+
+        if (currentPage === 'orders') {
+            topbarTitle.innerHTML = 'إدارة <span>الطلبات</span>';
+            searchInput.placeholder = 'ابحث عن طلب...';
+            uploadBtn.style.display = 'none';
+            document.getElementById('link-orders').classList.add('active');
+            refreshOrders({ silent: true });
+        } else {
+            topbarTitle.innerHTML = 'إدارة <span>التصاميم</span>';
+            searchInput.placeholder = 'ابحث عن تصميم...';
+            uploadBtn.style.display = 'flex';
+            document.getElementById('link-designs').classList.add('active');
+
+            if (filter) {
+                setFilter(filter, document.querySelector(`#filterTabs [data-cat="${filter}"]`) || document.querySelector('#filterTabs [data-cat="all"]'));
+            } else {
+                renderDesigns();
+            }
+
+            updateStats();
+        }
+
+        if (window.innerWidth <= 1024 && document.getElementById('sidebar').classList.contains('open')) {
+            toggleSidebar();
+        }
+    }
+
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'admin_designs') {
+            designs = JSON.parse(localStorage.getItem('admin_designs') || '[]');
+            renderDesigns();
+            updateStats();
+        }
+    });
+
+    setInterval(() => {
+        refreshOrders({ silent: true });
+    }, 8000);
+
+    // Close modal on overlay click
+    document.getElementById('modalOverlay').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    // Touch support: tap card to show action buttons on touch devices
+    document.getElementById('designsGrid').addEventListener('click', function(e) {
+        const card = e.target.closest('.design-card');
+        if (!card) return;
+        // Only activate touch toggle when it's a touch device
+        if (window.matchMedia('(hover: none)').matches) {
+            const isActionBtn = e.target.closest('.action-btn, .card-more-btn');
+            if (!isActionBtn) {
+                const alreadyTouched = card.classList.contains('touched');
+                document.querySelectorAll('.design-card.touched').forEach(c => c.classList.remove('touched'));
+                if (!alreadyTouched) card.classList.add('touched');
+            }
+        }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            closeModal();
+            closeLightbox();
+        }
+    });
+</script>
+</body>
+</html>
